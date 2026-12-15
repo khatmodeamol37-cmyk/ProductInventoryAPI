@@ -435,3 +435,19 @@ def test_create_product_with_invalid_data(client):
     )
 
     assert response.status_code == 422
+
+
+def test_create_product_with_zero_quantity(client):
+    response = client.post(
+        "/products/",
+        json={
+            "name": "Mouse",
+            "description": "Wireless mouse",
+            "price": 500,
+            "quantity": 0,
+            "category": "Electronics"
+        }
+    )
+
+    assert response.status_code == 201
+    assert response.json()["quantity"] == 0
