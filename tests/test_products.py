@@ -449,5 +449,5 @@ def test_create_product_with_zero_quantity(client):
         }
     )
 
-    assert response.status_code == 201
+    assert response.status_code == 400
     assert response.json()["quantity"] == 0
